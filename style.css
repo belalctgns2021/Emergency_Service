@@ -1,0 +1,120 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+  background: #004d40;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  align-items: center;
+}
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navbar img {
+  height: 30px;
+}
+.nav-info span {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #00796b, #004d40);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+.hero-logo {
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+/* Main Layout */
+.main-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+.cards {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+.history {
+  flex: 1;
+  background: #fff;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.card .badge {
+  display: inline-block;
+  background: #00796b;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.card .number {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.card-actions button {
+  flex: 1;
+  margin: 0 3px;
+  padding: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.card-actions .heart { background: #fce4ec; }
+.card-actions .copy { background: #e1f5fe; }
+.card-actions .call { background: #c8e6c9; }
+
+/* History Section */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#historyList {
+  list-style: none;
+  font-size: 14px;
+}
+#historyList li {
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+  }
+}
