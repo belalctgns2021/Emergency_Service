@@ -1,18 +1,20 @@
-/* General Reset */
+/* Styles */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* Navbar */
 .navbar {
-  background: #004d40;
+  background: #278f7a;
   color: white;
   display: flex;
   justify-content: space-between;
-  padding: 10px 20px;
   align-items: center;
+  padding: 10px 20px;
+  flex-wrap: wrap;
 }
 .navbar .logo {
   display: flex;
@@ -22,9 +24,55 @@
 .navbar img {
   height: 30px;
 }
-.nav-info span {
-  margin-left: 15px;
-  font-weight: bold;
+
+/* Nav Info */
+.nav-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Info Box */
+.info-box {
+  background-color: #f0fff4;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #000;
+  min-width: 60px;
+  justify-content: center;
+}
+
+/* Heart & Coin Icons */
+.heart-box img {
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+}
+.coin-box img {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+/* Copy Button */
+.copy-btn {
+  background-color: #00a651;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.copy-btn:hover {
+  background-color: #008b45;
 }
 
 /* Hero Section */
@@ -44,12 +92,13 @@
   display: flex;
   gap: 20px;
   padding: 20px;
+  flex-wrap: wrap;
 }
 .cards {
   flex: 2;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 15px;
+  gap: 30px;
 }
 .history {
   flex: 1;
@@ -57,6 +106,7 @@
   padding: 15px;
   border-radius: 6px;
   box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  min-width: 250px;
 }
 
 /* Card */
@@ -66,6 +116,43 @@
   padding: 15px;
   box-shadow: 0 0 5px rgba(0,0,0,0.15);
   text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.card-header .icon {
+  width: 32px;
+  height: 32px;
+}
+.card-header .heart {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* Card Content */
+.card h3 {
+  font-size: 16px;
+  margin: 8px 0 4px;
+}
+.card p {
+  font-size: 13px;
+  color: #444;
+}
+.card .number {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0;
 }
 .card .badge {
   display: inline-block;
@@ -74,47 +161,95 @@
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 12px;
+  margin-top: 6px;
 }
-.card .number {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 8px 0;
-}
+
+/* Card Actions */
 .card-actions {
   display: flex;
   justify-content: space-between;
   margin-top: 10px;
+  gap: 6px;
 }
 .card-actions button {
   flex: 1;
-  margin: 0 3px;
-  padding: 5px;
+  padding: 6px;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s, transform 0.2s;
 }
-.card-actions .heart { background: #fce4ec; }
-.card-actions .copy { background: #e1f5fe; }
-.card-actions .call { background: #c8e6c9; }
+.card-actions .copy {
+  background: #e1f5fe;
+}
+.card-actions .call {
+  background: #c8e6c9;
+}
+.card-actions .copy:hover {
+  background: #b3e5fc;
+}
+.card-actions .call:hover {
+  background: #a5d6a7;
+}
 
-/* History Section */
+/* Call History Section */
 .history-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
   margin-bottom: 10px;
 }
 #historyList {
   list-style: none;
   font-size: 14px;
+  padding: 0;
 }
 #historyList li {
-  padding: 5px 0;
+  padding: 6px 0;
   border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
 }
 
-/* Responsive */
-@media(max-width: 768px) {
+/* Clear Button */
+.clear-btn {
+  background-color: #00a651;
+  color: #fff;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.clear-btn:hover {
+  background-color: #008b45;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
   .main-container {
     flex-direction: column;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .history {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-info {
+    margin-top: 10px;
   }
 }
